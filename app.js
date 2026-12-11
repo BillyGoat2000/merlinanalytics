@@ -26,6 +26,9 @@ menu.addEventListener('click', () => { const open = nav.classList.toggle('open')
 nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
 document.querySelector('#year').textContent = new Date().getFullYear();
+document.querySelector('#security-cta').addEventListener('click', () => {
+  document.querySelector('[name=service]').value = 'Security & FedRAMP readiness';
+});
 document.querySelector('#contact-form').addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
